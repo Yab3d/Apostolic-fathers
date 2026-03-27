@@ -1,0 +1,26 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-champagne: #FDF4C8;
+  --color-amber: #D4AF37;
+  --font-serif: 'Cinzel', 'Playfair Display', serif;
+  --font-sans: 'Inter', sans-serif;
+}
+
+@layer base {
+  body {
+    @apply text-[#FDF4C8] font-sans overflow-hidden bg-black;
+    height: 100vh;
+    width: 100vw;
+  }
+}
+
+@keyframes float-dust {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-12px);
+  }
+}

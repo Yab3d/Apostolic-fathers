@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { BookOpen, Clock, Users, Search, Globe } from 'lucide-react';
 
 const FATHERS_DATA = {
@@ -13,12 +14,22 @@ const FATHERS_DATA = {
 const GOLD_BRIGHT = '#F6D977';
 const GOLD_EDGE = '#FFE7A3';
 
-function Card({ father, isTall = false, isActive = false }: { father: any, isTall?: boolean, isActive?: boolean }) {
+function Card({
+  father,
+  isTall = false,
+  isActive = false,
+}: {
+  father: any;
+  isTall?: boolean;
+  isActive?: boolean;
+}) {
   return (
     <div
-      className={`relative w-full h-full flex flex-col p-2.5 md:p-3 lg:p-[2.2vh] transition-all duration-300
-        bg-[#0A0A0A]/70 lg:bg-[#070707]/55 backdrop-blur-xl lg:backdrop-blur-2xl rounded-xl overflow-hidden
-        ${isActive ? 'border border-[#FFE7A3] shadow-[0_0_0_1px_rgba(255,231,163,0.85),0_0_22px_rgba(246,217,119,0.55),0_0_75px_rgba(246,217,119,0.18)] md:shadow-[0_0_0_1px_rgba(255,231,163,0.85),0_0_30px_rgba(246,217,119,0.6),0_0_95px_rgba(246,217,119,0.22)] lg:shadow-[0_0_0_1px_rgba(255,231,163,0.95),0_0_42px_rgba(246,217,119,0.75),0_0_120px_rgba(246,217,119,0.24)] z-10' : 'border border-[#FFE7A3]/25 hover:border-[#FFE7A3]/60'}
+      className={`relative w-full h-full flex flex-col p-2.5 md:p-3 lg:p-[2.2vh]
+        rounded-xl overflow-hidden
+        bg-[#070707]/55 backdrop-blur-2xl
+        border border-[#FFE7A3]/22
+        ${isActive ? 'border-[#FFE7A3] shadow-[0_0_0_1px_rgba(255,231,163,0.92),0_0_28px_rgba(246,217,119,0.65),0_0_95px_rgba(246,217,119,0.22)] z-10' : 'shadow-none'}
         min-h-[6.6rem] lg:min-h-0`}
     >
       {/* Base glass highlights so cards always look like they float */}
@@ -26,13 +37,13 @@ function Card({ father, isTall = false, isActive = false }: { father: any, isTal
         className="absolute inset-0 pointer-events-none rounded-xl"
         style={{
           background:
-            'linear-gradient(135deg, rgba(255,231,163,0.10) 0%, rgba(255,231,163,0.035) 35%, rgba(255,231,163,0.00) 70%)',
+            'linear-gradient(135deg, rgba(255,231,163,0.11) 0%, rgba(255,231,163,0.04) 35%, rgba(255,231,163,0.00) 70%)',
         }}
       />
 
       {isActive && (
         <div className="absolute inset-0 pointer-events-none rounded-xl"
-             style={{ background: 'radial-gradient(circle at center, rgba(255,231,163,0.35) 0%, rgba(246,217,119,0.12) 38%, transparent 72%)' }} />
+             style={{ background: 'radial-gradient(circle at center, rgba(255,231,163,0.32) 0%, rgba(246,217,119,0.11) 38%, transparent 72%)' }} />
       )}
       
       <div className="flex flex-col flex-1 w-full justify-between h-full relative z-[2]">
@@ -42,10 +53,10 @@ function Card({ father, isTall = false, isActive = false }: { father: any, isTal
           style={{ filter: 'drop-shadow(0 0 14px rgba(255, 236, 170, 0.55)) drop-shadow(0 0 28px rgba(246, 217, 119, 0.35))' }}
         >
           <span
-            className={`font-serif text-[#FFE9A7] leading-none ${isTall ? 'text-2xl md:text-3xl lg:text-[min(8.4vh,5.2rem)]' : 'text-xl md:text-2xl lg:text-[min(7vh,4.1rem)]'}`}
+            className={`font-serif text-[#FFE9A7] leading-none ${isTall ? 'text-2xl md:text-3xl lg:text-[min(7.6vh,4.9rem)]' : 'text-xl md:text-2xl lg:text-[min(6.2vh,3.9rem)]'}`}
             style={{
               textShadow:
-                '0 0 12px rgba(255,231,163,0.40), 0 0 30px rgba(246,217,119,0.26), 0 0 54px rgba(246,217,119,0.16)',
+                '0 0 14px rgba(255,231,163,0.46), 0 0 34px rgba(246,217,119,0.28), 0 0 64px rgba(246,217,119,0.18)',
             }}
           >
             {father.symbol}
@@ -53,17 +64,25 @@ function Card({ father, isTall = false, isActive = false }: { father: any, isTal
         </div>
         
         <div className="flex flex-col items-center justify-end w-full mt-1.5 md:mt-2 lg:mt-[2vh] space-y-0.5 md:space-y-1 text-center shrink-0 pb-0.5 md:pb-0">
-          <h3 className="font-serif italic text-[9px] md:text-sm lg:text-[min(1.45vh,0.92rem)] text-[#FFE9A7] lg:text-[#D4AF37] leading-tight">
+          <h3
+            className={`font-serif italic text-[9px] md:text-sm lg:text-[min(1.45vh,0.92rem)] leading-tight transition-none ${
+              isActive ? 'text-[#FFF1BF] lg:text-[#FFE9A7] opacity-100' : 'text-[#FFE9A7] lg:text-[#D4AF37] opacity-85'
+            }`}
+          >
             {father.name}
           </h3>
           
-          <p className="text-[#F6D977] lg:text-[#B08A2E] font-sans uppercase tracking-[0.09em] md:tracking-[0.14em] lg:tracking-[0.19em] text-[6px] md:text-[8px] lg:text-[min(0.95vh,0.54rem)] leading-none my-0.5">
+          <p
+            className={`font-sans uppercase tracking-[0.09em] md:tracking-[0.14em] lg:tracking-[0.19em] text-[6px] md:text-[8px] lg:text-[min(0.95vh,0.54rem)] leading-none my-0.5 transition-none ${
+              isActive ? 'text-[#F6D977] opacity-95' : 'text-[#F6D977] lg:text-[#B08A2E] opacity-75'
+            }`}
+          >
             {father.date}
           </p>
           
           <p
-            className={`font-sans tracking-wide lg:tracking-wide leading-tight md:leading-snug lg:leading-snug w-full md:w-[94%] lg:w-[90%] mx-auto text-[6.5px] md:text-[8px] lg:text-[min(1.02vh,0.58rem)] ${
-              isActive ? 'text-[#FFF1BF] opacity-95 lg:text-[#D4AF37] lg:opacity-85' : 'text-[#F6D977] opacity-85 lg:text-[#B08A2E] lg:opacity-70'
+            className={`font-sans tracking-wide lg:tracking-wide leading-tight md:leading-snug lg:leading-snug w-full md:w-[94%] lg:w-[90%] mx-auto text-[6.5px] md:text-[8px] lg:text-[min(1.02vh,0.58rem)] transition-none ${
+              isActive ? 'text-[#FFF1BF] opacity-95 lg:text-[#FFE9A7] lg:opacity-90' : 'text-[#F6D977] opacity-78 lg:text-[#B08A2E] lg:opacity-62'
             }`}
           >
             {father.desc}
@@ -75,6 +94,19 @@ function Card({ father, isTall = false, isActive = false }: { father: any, isTal
 }
 
 function App() {
+  const [hoveredId, setHoveredId] = useState<string | null>(null);
+  const [focusedId, setFocusedId] = useState<string | null>(null); // touch/click selection
+
+  const activeCardId = hoveredId ?? focusedId ?? FATHERS_DATA.ignatius.id;
+
+  const cardShellClass = (id: string, opts?: { centerpiece?: boolean }) => {
+    const isActive = activeCardId === id;
+    const base = 'transition-[transform,box-shadow,border-color] duration-200 ease-out will-change-transform';
+    if (!isActive) return base;
+    if (opts?.centerpiece) return `${base} scale-y-[1.12] scale-x-[1.01]`;
+    return `${base} scale-[1.035]`;
+  };
+
   return (
     <div className="bg-[#030303] relative h-screen w-screen overflow-hidden text-[#FDF4C8] font-sans flex flex-col">
       
@@ -170,29 +202,130 @@ function App() {
         <div className="max-w-7xl mx-auto h-auto sm:h-full w-full">
           
           {/* Desktop Layout (5 Columns Staggered) */}
-          <div className="hidden lg:grid grid-cols-5 grid-rows-3 gap-4 h-full w-full auto-rows-fr">
-            <div className="col-start-1 row-start-1"><Card father={FATHERS_DATA.didache} /></div>
-            <div className="col-start-1 row-start-2"><Card father={FATHERS_DATA.barnabas} /></div>
+          <div
+            className="hidden lg:grid grid-cols-5 grid-rows-2 gap-4 h-full w-full auto-rows-fr items-center"
+            onMouseLeave={() => {
+              setHoveredId(null);
+              setFocusedId(null);
+            }}
+          >
+            <div
+              className="col-start-1 row-start-1"
+              onMouseEnter={() => setHoveredId(FATHERS_DATA.didache.id)}
+              onMouseLeave={() => setHoveredId(null)}
+              onClick={() => setFocusedId(FATHERS_DATA.didache.id)}
+            >
+              <div className={cardShellClass(FATHERS_DATA.didache.id)}>
+                <Card father={FATHERS_DATA.didache} isActive={activeCardId === FATHERS_DATA.didache.id} />
+              </div>
+            </div>
+            <div
+              className="col-start-1 row-start-2"
+              onMouseEnter={() => setHoveredId(FATHERS_DATA.barnabas.id)}
+              onMouseLeave={() => setHoveredId(null)}
+              onClick={() => setFocusedId(FATHERS_DATA.barnabas.id)}
+            >
+              <div className={cardShellClass(FATHERS_DATA.barnabas.id)}>
+                <Card father={FATHERS_DATA.barnabas} isActive={activeCardId === FATHERS_DATA.barnabas.id} />
+              </div>
+            </div>
 
-            <div className="col-start-2 row-start-1 row-span-2"><Card father={FATHERS_DATA.clement} isTall /></div>
+            <div
+              className="col-start-2 row-start-1 row-span-2"
+              onMouseEnter={() => setHoveredId(FATHERS_DATA.clement.id)}
+              onMouseLeave={() => setHoveredId(null)}
+              onClick={() => setFocusedId(FATHERS_DATA.clement.id)}
+            >
+              <div className={cardShellClass(FATHERS_DATA.clement.id)}>
+                <Card father={FATHERS_DATA.clement} isTall isActive={activeCardId === FATHERS_DATA.clement.id} />
+              </div>
+            </div>
 
-            <div className="col-start-3 row-start-1 row-span-3"><Card father={FATHERS_DATA.ignatius} isTall isActive /></div>
+            <div
+              className="col-start-3 row-start-1 row-span-2"
+              onMouseEnter={() => setHoveredId(FATHERS_DATA.ignatius.id)}
+              onMouseLeave={() => setHoveredId(null)}
+              onClick={() => setFocusedId(FATHERS_DATA.ignatius.id)}
+            >
+              <div className={cardShellClass(FATHERS_DATA.ignatius.id, { centerpiece: true })}>
+                <Card
+                  father={FATHERS_DATA.ignatius}
+                  isTall
+                  isActive={activeCardId === FATHERS_DATA.ignatius.id}
+                />
+              </div>
+            </div>
 
-            <div className="col-start-4 row-start-1 row-span-2"><Card father={FATHERS_DATA.polycarp} isTall /></div>
+            <div
+              className="col-start-4 row-start-1 row-span-2"
+              onMouseEnter={() => setHoveredId(FATHERS_DATA.polycarp.id)}
+              onMouseLeave={() => setHoveredId(null)}
+              onClick={() => setFocusedId(FATHERS_DATA.polycarp.id)}
+            >
+              <div className={cardShellClass(FATHERS_DATA.polycarp.id)}>
+                <Card father={FATHERS_DATA.polycarp} isTall isActive={activeCardId === FATHERS_DATA.polycarp.id} />
+              </div>
+            </div>
 
-            <div className="col-start-5 row-start-1"><Card father={FATHERS_DATA.hermas} /></div>
-            <div className="col-start-5 row-start-2"><Card father={FATHERS_DATA.papias} /></div>
+            <div
+              className="col-start-5 row-start-1"
+              onMouseEnter={() => setHoveredId(FATHERS_DATA.hermas.id)}
+              onMouseLeave={() => setHoveredId(null)}
+              onClick={() => setFocusedId(FATHERS_DATA.hermas.id)}
+            >
+              <div className={cardShellClass(FATHERS_DATA.hermas.id)}>
+                <Card father={FATHERS_DATA.hermas} isActive={activeCardId === FATHERS_DATA.hermas.id} />
+              </div>
+            </div>
+            <div
+              className="col-start-5 row-start-2"
+              onMouseEnter={() => setHoveredId(FATHERS_DATA.papias.id)}
+              onMouseLeave={() => setHoveredId(null)}
+              onClick={() => setFocusedId(FATHERS_DATA.papias.id)}
+            >
+              <div className={cardShellClass(FATHERS_DATA.papias.id)}>
+                <Card father={FATHERS_DATA.papias} isActive={activeCardId === FATHERS_DATA.papias.id} />
+              </div>
+            </div>
           </div>
 
           {/* Mobile + Tablet: compact 2-column grid with all 7 cards */}
           <div className="grid lg:hidden grid-cols-2 gap-2 sm:gap-3 w-full auto-rows-max pb-6">
-            <div className="col-span-2 min-h-[8.8rem] sm:min-h-[9.8rem]"><Card father={FATHERS_DATA.ignatius} isActive /></div>
-            <div className="col-span-1 min-h-[6.9rem] sm:min-h-[7.6rem]"><Card father={FATHERS_DATA.didache} /></div>
-            <div className="col-span-1 min-h-[6.9rem] sm:min-h-[7.6rem]"><Card father={FATHERS_DATA.clement} /></div>
-            <div className="col-span-1 min-h-[6.9rem] sm:min-h-[7.6rem]"><Card father={FATHERS_DATA.polycarp} /></div>
-            <div className="col-span-1 min-h-[6.9rem] sm:min-h-[7.6rem]"><Card father={FATHERS_DATA.barnabas} /></div>
-            <div className="col-span-1 min-h-[6.9rem] sm:min-h-[7.6rem]"><Card father={FATHERS_DATA.hermas} /></div>
-            <div className="col-span-1 min-h-[6.9rem] sm:min-h-[7.6rem]"><Card father={FATHERS_DATA.papias} /></div>
+            <button type="button" className="col-span-2 min-h-[8.8rem] sm:min-h-[9.8rem] text-left" onClick={() => setFocusedId(FATHERS_DATA.ignatius.id)}>
+              <div className={cardShellClass(FATHERS_DATA.ignatius.id, { centerpiece: true })}>
+                <Card father={FATHERS_DATA.ignatius} isActive={activeCardId === FATHERS_DATA.ignatius.id} />
+              </div>
+            </button>
+            <button type="button" className="col-span-1 min-h-[6.9rem] sm:min-h-[7.6rem] text-left" onClick={() => setFocusedId(FATHERS_DATA.didache.id)}>
+              <div className={cardShellClass(FATHERS_DATA.didache.id)}>
+                <Card father={FATHERS_DATA.didache} isActive={activeCardId === FATHERS_DATA.didache.id} />
+              </div>
+            </button>
+            <button type="button" className="col-span-1 min-h-[6.9rem] sm:min-h-[7.6rem] text-left" onClick={() => setFocusedId(FATHERS_DATA.clement.id)}>
+              <div className={cardShellClass(FATHERS_DATA.clement.id)}>
+                <Card father={FATHERS_DATA.clement} isActive={activeCardId === FATHERS_DATA.clement.id} />
+              </div>
+            </button>
+            <button type="button" className="col-span-1 min-h-[6.9rem] sm:min-h-[7.6rem] text-left" onClick={() => setFocusedId(FATHERS_DATA.polycarp.id)}>
+              <div className={cardShellClass(FATHERS_DATA.polycarp.id)}>
+                <Card father={FATHERS_DATA.polycarp} isActive={activeCardId === FATHERS_DATA.polycarp.id} />
+              </div>
+            </button>
+            <button type="button" className="col-span-1 min-h-[6.9rem] sm:min-h-[7.6rem] text-left" onClick={() => setFocusedId(FATHERS_DATA.barnabas.id)}>
+              <div className={cardShellClass(FATHERS_DATA.barnabas.id)}>
+                <Card father={FATHERS_DATA.barnabas} isActive={activeCardId === FATHERS_DATA.barnabas.id} />
+              </div>
+            </button>
+            <button type="button" className="col-span-1 min-h-[6.9rem] sm:min-h-[7.6rem] text-left" onClick={() => setFocusedId(FATHERS_DATA.hermas.id)}>
+              <div className={cardShellClass(FATHERS_DATA.hermas.id)}>
+                <Card father={FATHERS_DATA.hermas} isActive={activeCardId === FATHERS_DATA.hermas.id} />
+              </div>
+            </button>
+            <button type="button" className="col-span-1 min-h-[6.9rem] sm:min-h-[7.6rem] text-left" onClick={() => setFocusedId(FATHERS_DATA.papias.id)}>
+              <div className={cardShellClass(FATHERS_DATA.papias.id)}>
+                <Card father={FATHERS_DATA.papias} isActive={activeCardId === FATHERS_DATA.papias.id} />
+              </div>
+            </button>
           </div>
 
         </div>
